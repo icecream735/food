@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汪汪领粮站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffd166, #ff9e6d);
+            color: #5a4a42;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        header {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #ef476f;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 #ffd166;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #5a4a42;
+        }
+        
+        .dog-bowl {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            background-color: #06d6a0;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .dog-bowl::before {
+            content: '';
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background-color: #ffd166;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .dog-food {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .dog-food.show {
+            opacity: 1;
+        }
+        
+        .food-icon {
+            font-size: 80px;
+            animation: bounce 1s infinite alternate;
+        }
+        
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary {
+            background-color: #ef476f;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #d43d63;
+            transform: translateY(-3px);
+        }
+        
+        .btn-secondary {
+            background-color: #118ab2;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #0f7a9d;
+            transform: translateY(-3px);
+        }
+        
+        .btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ef476f;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #5a4a42;
+        }
+        
+        .dog-animation {
+            margin: 20px 0;
+            font-size: 100px;
+            height: 120px;
+        }
+        
+        .message {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .bark-animation {
+            animation: bark 0.5s;
+        }
+        
+        @keyframes bark {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .paw-prints {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .paw {
+            font-size: 30px;
+            opacity: 0.7;
+        }
+        
+        footer {
+            margin-top: 30px;
+            padding: 15px;
+            color: #5a4a42;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .dog-bowl {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .dog-bowl::before {
+                width: 130px;
+                height: 130px;
+            }
+            
+            .food-icon {
+                font-size: 60px;
+            }
+            
+            .dog-animation {
+                font-size: 80px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐶 汪汪领粮站 🐶</h1>
+            <p class="subtitle">主人发粮啦！快点击领取，然后汪汪表示感谢~</p>
+        </header>
+        
+        <div class="dog-bowl">
+            <div class="dog-food" id="dogFood">
+                <div class="food-icon">🍖</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" id="getFoodBtn">领取狗粮</button>
+            <button class="btn btn-secondary" id="barkBtn" disabled>汪汪感谢</button>
+        </div>
+        
+        <div class="dog-animation" id="dogAnimation">
+            🐕
+        </div>
+        
+        <div class="message" id="message">
+            等待领取狗粮...
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value" id="foodCount">0</div>
+                <div class="stat-label">领取次数</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="lastFoodTime">-</div>
+                <div class="stat-label">最后领取</div>
+            </div>
+        </div>
+        
+        <div class="paw-prints">
+            <div class="paw">🐾</div>
+            <div class="paw">🐾</div>
+            <div class="paw">🐾</div>
+            <div class="paw">🐾</div>
+        </div>
+        
+        <footer>
+            <p>汪汪！感谢主人投喂~ 下次还要来领粮哦！</p>
+        </footer>
+    </div>
+
+    <script>
+        // 获取DOM元素
+        const getFoodBtn = document.getElementById('getFoodBtn');
+        const barkBtn = document.getElementById('barkBtn');
+        const dogFood = document.getElementById('dogFood');
+        const dogAnimation = document.getElementById('dogAnimation');
+        const message = document.getElementById('message');
+        const foodCount = document.getElementById('foodCount');
+        const lastFoodTime = document.getElementById('lastFoodTime');
+        
+        // 初始化数据
+        let foodData = JSON.parse(localStorage.getItem('dogFoodData')) || {
+            count: 0,
+            lastTime: null,
+            hasFood: false
+        };
+        
+        // 页面加载时更新显示
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDisplay();
+        });
+        
+        // 领取狗粮
+        getFoodBtn.addEventListener('click', function() {
+            // 检查是否已经领取过
+            if (foodData.hasFood) {
+                message.textContent = "你已经领取过狗粮啦，先汪汪感谢才能再领哦！";
+                return;
+            }
+            
+            // 更新数据
+            foodData.count++;
+            foodData.lastTime = new Date().toLocaleString();
+            foodData.hasFood = true;
+            
+            // 保存到本地存储
+            localStorage.setItem('dogFoodData', JSON.stringify(foodData));
+            
+            // 更新显示
+            updateDisplay();
+            
+            // 显示狗粮
+            dogFood.classList.add('show');
+            message.textContent = "狗粮领取成功！现在请汪汪表示感谢~";
+            
+            // 启用汪汪按钮
+            barkBtn.disabled = false;
+            
+            // 狗狗动画
+            dogAnimation.textContent = "🐕";
+            dogAnimation.classList.add('bark-animation');
+            setTimeout(() => {
+                dogAnimation.classList.remove('bark-animation');
+            }, 500);
+            
+            // 播放音效（模拟）
+            playSoundEffect('getFood');
+        });
+        
+        // 汪汪感谢
+        barkBtn.addEventListener('click', function() {
+            // 更新数据
+            foodData.hasFood = false;
+            
+            // 保存到本地存储
+            localStorage.setItem('dogFoodData', JSON.stringify(foodData));
+            
+            // 更新显示
+            updateDisplay();
+            
+            // 隐藏狗粮
+            dogFood.classList.remove('show');
+            message.textContent = "汪汪！感谢主人投喂！下次还要来领粮哦~";
+            
+            // 禁用汪汪按钮
+            barkBtn.disabled = true;
+            
+            // 狗狗动画
+            dogAnimation.textContent = "🐕💕";
+            dogAnimation.classList.add('bark-animation');
+            setTimeout(() => {
+                dogAnimation.classList.remove('bark-animation');
+            }, 500);
+            
+            // 播放音效（模拟）
+            playSoundEffect('bark');
+        });
+        
+        // 更新显示
+        function updateDisplay() {
+            foodCount.textContent = foodData.count;
+            lastFoodTime.textContent = foodData.lastTime || '-';
+            
+            if (foodData.hasFood) {
+                dogFood.classList.add('show');
+                barkBtn.disabled = false;
+                message.textContent = "你已经领取了狗粮，请汪汪表示感谢~";
+            } else {
+                dogFood.classList.remove('show');
+                barkBtn.disabled = true;
+                if (foodData.count === 0) {
+                    message.textContent = "等待领取狗粮...";
+                } else {
+                    message.textContent = "汪汪！等待主人发放下一批狗粮~";
+                }
+            }
+        }
+        
+        // 模拟音效播放
+        function playSoundEffect(type) {
+            // 在实际应用中，这里可以添加真实的音效
+            console.log(`播放${type}音效`);
+        }
+        
+        // 添加一些随机狗狗表情变化
+        setInterval(() => {
+            const dogEmojis = ["🐕", "🐩", "🐶", "🦮", "🐕‍🦺"];
+            const randomIndex = Math.floor(Math.random() * dogEmojis.length);
+            
+            if (!foodData.hasFood && !dogAnimation.classList.contains('bark-animation')) {
+                dogAnimation.textContent = dogEmojis[randomIndex];
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
